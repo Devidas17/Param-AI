@@ -3,7 +3,7 @@ name = "param-ai"
 version = "1.0.0"
 edition = "2021"
 license = "AGPL-3.0-only"
-description = "Param (परम) — Ultra-Lite Marathi & Hindi JARVIS AI Desktop Companion"
+description = "Param AI - Ultra-Lite Marathi and Hindi JARVIS Desktop Companion"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
