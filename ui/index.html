@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Param (परम) — Gemini Live AI</title>
+  <style>
+    :root { --bg: #050c0f; --card: #0b181d; --mint: #78ffe2; --teal: #28c4b8; --text: #e6fffa; --muted: #7ea8a2; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    body { margin: 0; background: radial-gradient(circle at 50% 20%, #0d242a 0%, var(--bg) 70%); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+    .hud { width: 100%; max-width: 560px; background: rgba(11,24,29,0.86); border: 1px solid rgba(120,255,226,0.22); border-radius: 20px; padding: 20px; backdrop-filter: blur(12px); box-shadow: 0 20px 60px rgba(0,0,0,0.55); }
+    .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .brand { font-weight: 700; letter-spacing: 0.06em; color: var(--mint); font-size: 1.15rem; }
+    .pill { font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: rgba(40,196,184,0.16); color: var(--mint); border: 1px solid rgba(120,255,226,0.3); }
+    .stage { display: flex; flex-direction: column; align-items: center; margin: 10px 0 16px; }
+    canvas { width: 180px; height: 180px; cursor: pointer; }
+    .greeting { font-size: 0.95rem; color: var(--muted); text-align: center; margin-top: 6px; min-height: 1.3em; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    button { flex: 1; min-width: 120px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(120,255,226,0.3); background: rgba(40,196,184,0.14); color: var(--text); font-weight: 600; cursor: pointer; transition: 0.15s; }
+    button:hover { background: rgba(120,255,226,0.25); }
+    button.active { background: var(--mint); color: #041315; }
+    input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(120,255,226,0.25); background: #061216; color: var(--text); margin-bottom: 8px; }
+    .log { background: #040b0d; border: 1px solid rgba(120,255,226,0.15); border-radius: 12px; padding: 12px; height: 165px; overflow-y: auto; font-size: 0.88rem; line-height: 1.5; }
+    .log .u { color: var(--mint); } .log .p { color: #d8f8f2; }
+    .skills { margin-top: 10px; font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; }
+    .skills span { padding: 3px 8px; border-radius: 8px; background: rgba(255,255,255,0.05); }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="top">
+      <div class="brand">PARAM · परम</div>
+      <div id="statusPill" class="pill">Ready</div>
+    </div>
+    <div class="stage">
+      <canvas id="gyro" width="360" height="360"></canvas>
+      <div id="greeting" class="greeting">नमस्कार सर, परम तुमच्या सेवेत हजर आहे.</div>
+    </div>
+    <input id="apiKey" type="password" placeholder="Google AI Studio API Key (AIza...) — एकदाच टाका" />
+    <div class="row">
+      <button id="btnLive">Start Gemini Live</button>
+      <button id="btnScreen">Share Live Screen</button>
+      <button id="btnGoogle">Connect Google</button>
+    </div>
+    <div class="row">
+      <input id="textIn" placeholder="मराठी, हिंदी किंवा English मध्ये विचार करा..." style="flex:3;margin:0" />
+      <button id="btnSend" style="flex:1;min-width:80px">पाठवा</button>
+    </div>
+    <div id="log" class="log"></div>
+    <div id="skills" class="skills"></div>
+  </div>
+  <script>window.Roamie = {};</script>
+  <script src="/jarvis.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

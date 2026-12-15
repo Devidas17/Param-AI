@@ -1,0 +1,16 @@
+{
+  "name": "param-ai",
+  "version": "1.0.0",
+  "description": "Param (परम) — Ultra-Lite Marathi & Hindi JARVIS AI Desktop Companion powered by Gemini Live API & One-Click Google Connect",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node sidecar/server.mjs",
+    "test": "node sidecar/test/param.test.mjs",
+    "tauri:dev": "cargo tauri dev --manifest-path src-tauri/Cargo.toml",
+    "tauri:build": "cargo tauri build --manifest-path src-tauri/Cargo.toml"
+  }
+}
